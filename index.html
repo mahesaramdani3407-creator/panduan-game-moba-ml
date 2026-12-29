@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panduan Membuat Game MOBA Seperti Mobile Legends</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="eyebrow">Roadmap Teknis · Game Development</span>
+      <h1>Langkah demi Langkah Membuat Game MOBA Seperti Mobile Legends</h1>
+      <p>
+        Panduan praktis mulai dari perancangan Game Design Document (GDD), pemilihan engine, arsitektur
+        server multiplayer anti-cheat, prototipe 1v1, optimasi 60 FPS mobile, hingga simulasi rumus
+        <em>damage &amp; armor mitigation</em> yang akurat.
+      </p>
+      <div class="progress-card">
+        <div class="progress-head">
+          <span>Progres Belajar &amp; Eksekusi Anda</span>
+          <span id="progressLabel">0 / 8 tahap (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <nav class="toc" aria-label="Daftar isi panduan">
+      <h3>Daftar Tahap</h3>
+      <a href="#tahap-1">1. Konsep &amp; GDD</a>
+      <a href="#tahap-2">2. Engine &amp; Tech Stack</a>
+      <a href="#tahap-3">3. Server &amp; Anti-Cheat</a>
+      <a href="#tahap-4">4. Prototipe Gameplay</a>
+      <a href="#tahap-5">5. Seni 3D &amp; Audio</a>
+      <a href="#tahap-6">6. UI Mobile &amp; Ranked</a>
+      <a href="#tahap-7">7. Optimasi 60 FPS</a>
+      <a href="#tahap-8">8. Testing &amp; Rilis</a>
+      <a href="#kalkulator">Kalkulator Damage</a>
+    </nav>
+
+    <div class="content">
+      <section class="step-card" id="tahap-1" data-step="1">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 1 · 2–4 Minggu</span>
+            <h2>Konsep &amp; Game Design Document (GDD)</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="1" /> Selesai</label>
+        </div>
+        <ul>
+          <li><strong>Core Loop (15–20 menit):</strong> Pilih hero → farm minion/jungle → beli item → teamfight &amp; rebut objektif → hancurkan Base musuh.</li>
+          <li><strong>Map Simetris 3 Lane:</strong> Top/EXP Lane, Mid Lane, Bottom/Gold Lane, area Jungle (buff merah/biru), dan 1 monster boss (setara Lord/Turtle).</li>
+          <li><strong>Mulai dari 5–6 Hero MVP:</strong> Satu hero per role (Tank, Fighter, Assassin, Mage, Marksman, Support) dengan 1 Passive, 2 Skill Aktif, dan 1 Ultimate.</li>
+          <li><strong>Ekonomi Gold &amp; EXP:</strong> Tentukan reward gold untuk last-hit minion, assist, kill, turret, dan kurva level 1–15.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" id="tahap-2" data-step="2">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 2 · 1–2 Minggu</span>
+            <h2>Pilih Engine &amp; Tech Stack</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="2" /> Selesai</label>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card">
+            <strong>Unity (C#) · Disarankan</strong>
+            <span>Dipakai oleh Mobile Legends sendiri. Optimasi mobile matang, URP ringan, aset &amp; komunitas besar.</span>
+          </div>
+          <div class="mini-card">
+            <strong>Godot 4 (GDScript/C#)</strong>
+            <span>Ringan dan open-source. Cocok untuk belajar cepat dan membuat prototipe MOBA 2D/3D kecil.</span>
+          </div>
+          <div class="mini-card">
+            <strong>Backend &amp; Networking</strong>
+            <span>FishNet / Mirror / Photon Fusion (UDP 20–30 Hz), Go/Node.js + PostgreSQL + Redis untuk matchmaking &amp; akun.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="step-card" id="tahap-3" data-step="3">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 3 · 6–10 Minggu</span>
+            <h2>Arsitektur Multiplayer &amp; Anti-Cheat</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="3" /> Selesai</label>
+        </div>
+        <p>Aturan emas game kompetitif: <strong>jangan pernah percaya data dari HP pemain (Never Trust the Client).</strong></p>
+        <ul>
+          <li><strong>Authoritative Dedicated Server:</strong> Client hanya mengirim input (arah joystick, tombol skill). Server menghitung damage, cooldown, posisi, dan HP pada 20–30 tick/detik.</li>
+          <li><strong>Client-Side Prediction &amp; Reconciliation:</strong> Hero sendiri langsung bergerak di layar agar responsif, lalu diselaraskan halus jika ada selisih dengan server.</li>
+          <li><strong>Entity Interpolation:</strong> Haluskan gerakan hero musuh/sekutu agar tidak patah-patah saat ping naik.</li>
+          <li><strong>Anti Map-Hack:</strong> Jangan pernah mengirim koordinat musuh yang berada di luar jangkauan pandang tim (*Fog of War* / semak).</li>
+        </ul>
+      </section>
+
+      <section class="step-card" id="tahap-4" data-step="4">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 4 · 4–8 Minggu</span>
+            <h2>Bangun Prototipe Gameplay Inti (1v1 Dulu!)</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="4" /> Selesai</label>
+        </div>
+        <ol>
+          <li>Buat 1 lane lurus sederhana dengan 1 Turret dan 1 Base per tim.</li>
+          <li>Implementasikan <strong>Virtual Joystick 360°</strong> dan tombol skill dengan indikator arah (*skillshot aim*).</li>
+          <li>Tambahkan <strong>Minion Wave Spawner</strong> (tiap 30 detik: Melee, Ranged, Siege) mengikuti NavMesh.</li>
+          <li>Terapkan <strong>Prioritas Target Turret</strong>: (1) hero musuh yang menyerang hero sekutu → (2) minion terdekat → (3) hero musuh terdekat.</li>
+        </ol>
+        <pre><code>// Lihat implementasi lengkap di examples/CombatSystem.cs
+float multiplier = 120f / (120f + effectiveDefense);
+float finalDamage = Mathf.Max(1f, Mathf.Round(rawDamage * multiplier));</code></pre>
+      </section>
+
+      <section class="step-card" id="tahap-5" data-step="5">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 5 · 8–16 Minggu</span>
+            <h2>Seni 3D, Animasi, VFX &amp; Audio</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="5" /> Selesai</label>
+        </div>
+        <ul>
+          <li>Gunakan model 3D <em>low-poly</em> di Blender (<strong>3.000–8.000 triangle</strong> per hero) dengan gaya warna kontras agar mudah dibaca di layar HP.</li>
+          <li>Animasi wajib per hero: <code>Idle</code>, <code>Run</code>, <code>Attack</code>, <code>Skill_1</code>, <code>Skill_2</code>, <code>Ultimate</code>, <code>Stun</code>, dan <code>Death</code>.</li>
+          <li>Gabungkan tekstur ke <em>Texture Atlas</em> untuk meminimalkan beban GPU (*draw calls*).</li>
+          <li>Berikan indikator area skill yang jelas dan SFX tegas untuk hit, turret warning, serta announcer.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" id="tahap-6" data-step="6">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 6 · 6–10 Minggu</span>
+            <h2>UI/UX Mobile &amp; Sistem Metagame</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="6" /> Selesai</label>
+        </div>
+        <ul>
+          <li><strong>HUD Pertandingan:</strong> Joystick ergonomis, roda skill + angka cooldown, minimap interaktif dengan ping cepat, scoreboard K/D/A, dan tombol <em>Quick Buy</em> item.</li>
+          <li><strong>Sistem Lobby:</strong> Login akun, matchmaking ELO/MMR, mode Draft Pick (ban &amp; pick), sistem teman/squad, serta histori pertandingan.</li>
+        </ul>
+      </section>
+
+      <section class="step-card" id="tahap-7" data-step="7">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 7 · 3–6 Minggu</span>
+            <h2>Optimasi Performa Mobile (Target 60 FPS)</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="7" /> Selesai</label>
+        </div>
+        <ul>
+          <li><strong>Object Pooling:</strong> Daur ulang objek minion, proyektil, partikel VFX, dan floating damage text agar bebas <em>stutter</em> saat teamfight.</li>
+          <li><strong>Kompresi Jaringan:</strong> Gunakan <em>delta compression</em> dan tipe data ringkas agar hemat kuota &amp; latensi rendah.</li>
+          <li><strong>Addressables / CDN:</strong> Pisahkan unduhan skin, suara, dan event agar ukuran aplikasi awal tetap ramping (&lt; 150 MB).</li>
+        </ul>
+      </section>
+
+      <section class="step-card" id="tahap-8" data-step="8">
+        <div class="step-header">
+          <div>
+            <span class="step-badge">Tahap 8 · 4–8 Minggu</span>
+            <h2>Pengujian, Balance &amp; Rilis Publik</h2>
+          </div>
+          <label class="check-toggle"><input type="checkbox" data-check="8" /> Selesai</label>
+        </div>
+        <ul>
+          <li>Pantau statistik <em>win rate</em> (target sehat 48%–52%), <em>pick rate</em>, dan <em>ban rate</em> setiap hero.</li>
+          <li>Lakukan <em>load test</em> server dengan ratusan bot 5v5 sebelum <em>Closed Beta / Soft Launch</em> di satu region.</li>
+          <li>Siapkan sistem moderasi anti-toxic, crash reporting (Crashlytics/Sentry), dan jadwal patch rutin 2–4 mingguan.</li>
+        </ul>
+      </section>
+
+      <!-- Kalkulator Damage & Armor Akurat -->
+      <section class="step-card" id="kalkulator">
+        <span class="step-badge">Alat Interaktif · Rumus Akurat MLBB</span>
+        <h2>Simulasi Kalkulator Damage &amp; Armor</h2>
+        <p>Menggunakan konstanta pertahanan <strong>120</strong> (pada Defense 120, damage berkurang tepat 50%; Defense efektif minimum <code>-60</code>).</p>
+        <div class="calc-grid">
+          <div class="field">
+            <label for="rawDmg">Raw Damage</label>
+            <input id="rawDmg" type="number" min="0" value="500" />
+          </div>
+          <div class="field">
+            <label for="dmgType">Tipe Damage</label>
+            <select id="dmgType">
+              <option value="physical">Physical / Magic (Terpengaruh Defense)</option>
+              <option value="true">True Damage (Abaikan Defense)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="targetDef">Armor / Magic Resist Target</label>
+            <input id="targetDef" type="number" value="120" />
+          </div>
+          <div class="field">
+            <label for="flatPen">Flat Penetration Penyerang</label>
+            <input id="flatPen" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="pctPen">% Penetration Penyerang (0–100%)</label>
+            <input id="pctPen" type="number" min="0" max="100" value="0" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <div><strong id="outFinal">250</strong><span>Damage Akhir Diterima</span></div>
+          <div><strong id="outEffDef">120</strong><span>Defense Efektif</span></div>
+          <div><strong id="outMit">50,0%</strong><span>Reduksi Damage</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Panduan Terbuka · Lihat <a href="README.md">README.md</a> dan <a href="examples/CombatSystem.cs">examples/CombatSystem.cs</a> untuk kode lengkap Unity C#.
+    </div>
+  </footer>
+
+  <script>
+    const KEY = 'moba_guide_progress_v1';
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const checks = document.querySelectorAll('[data-check]');
+
+    function updateProgress() {
+      let done = 0;
+      checks.forEach((cb) => {
+        const card = document.querySelector(`[data-step="${cb.dataset.check}"]`);
+        if (cb.checked) done++;
+        if (card) card.classList.toggle('done', cb.checked);
+      });
+      const pct = Math.round((done / checks.length) * 100);
+      document.getElementById('progressLabel').textContent = `${done} / ${checks.length} tahap (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    checks.forEach((cb) => {
+      cb.checked = Boolean(saved[cb.dataset.check]);
+      cb.addEventListener('change', () => {
+        saved[cb.dataset.check] = cb.checked;
+        localStorage.setItem(KEY, JSON.stringify(saved));
+        updateProgress();
+      });
+    });
+    updateProgress();
+
+    function updateCalc() {
+      const raw = Math.max(0, Number(document.getElementById('rawDmg').value) || 0);
+      const type = document.getElementById('dmgType').value;
+      const def = Number(document.getElementById('targetDef').value) || 0;
+      const flat = Math.max(0, Number(document.getElementById('flatPen').value) || 0);
+      const pct = Math.min(100, Math.max(0, Number(document.getElementById('pctPen').value) || 0)) / 100;
+
+      if (type === 'true') {
+        document.getElementById('outFinal').textContent = Math.round(raw).toLocaleString('id-ID');
+        document.getElementById('outEffDef').textContent = 'Diabaikan';
+        document.getElementById('outMit').textContent = '0,0%';
+        return;
+      }
+
+      const effDef = Math.max(-60, (def - flat) * (1 - pct));
+      const mult = 120 / (120 + effDef);
+      const finalDmg = raw > 0 ? Math.max(1, Math.round(raw * mult)) : 0;
+      const mitigation = (1 - mult) * 100;
+
+      document.getElementById('outFinal').textContent = finalDmg.toLocaleString('id-ID');
+      document.getElementById('outEffDef').textContent = effDef.toFixed(1).replace('.', ',');
+      document.getElementById('outMit').textContent = `${mitigation.toFixed(1).replace('.', ',')}%`;
+    }
+
+    ['rawDmg', 'dmgType', 'targetDef', 'flatPen', 'pctPen'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', updateCalc);
+      document.getElementById(id).addEventListener('change', updateCalc);
+    });
+    updateCalc();
+  </script>
+</body>
+</html>
